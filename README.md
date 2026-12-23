@@ -4,7 +4,7 @@
 
 A locked gate explains why a driver stopped. It doesn’t tell a dispatcher whether the driver delivered the package. I built this workflow after encountering access problems on delivery routes.
 
-## How the workflow works
+## From email to review
 
 1. I start the UiPath workflow manually. It reads driver reports from Gmail.
 2. Gemini extracts the issue and package outcome into separate JSON fields.
@@ -16,23 +16,29 @@ The prompt treats the report as data and uses Unknown when the driver leaves out
 
 ![UiPath prompt separating the issue category from the reported package outcome](https://github.com/user-attachments/assets/b2e7d506-6d6d-41b2-b202-20279fc6054e)
 
-## Original test results
+## UiPath test results
 
-| Report | Observed result |
-| --- | --- |
-| 001 | Logged |
-| 002 | Needs review |
-| 003 | Needs review |
+| Report | What the driver reported | Observed result |
+| --- | --- | --- |
+| 001 | A gate blocked access and the driver returned the package | Logged as returned |
+| 002 | The school was closed. The report omitted the package outcome. | Flagged for review |
+| 003 | Both the issue and the package outcome were unclear | Flagged for review |
 
-Three reports demonstrate the routing behavior. They are too small a sample to estimate classification accuracy or time saved.
+The first run added **3 rows and raised 2 alerts**. Both flagged reports remained visible in Google Sheets for follow-up.
 
-## Example for a reviewer
+- **Repeat run** — I processed the same reports again and found no duplicate rows.
+- **Error handling** — I simulated a failure. UiPath logged the failed message ID and continued with the next email.
+
+These three reports demonstrate the routing behavior. They are too small a sample to estimate classification accuracy or time saved.
+
+## Try the review rule in Python
 
 Compare “The gate was locked, but I delivered to the customer at the entrance” with “The gate was locked.” Both describe access problems. Only the first confirms delivery. The second should remain unresolved until someone checks.
 
 Download [demo.py](demo.py) and run `python demo.py` from its folder with Python 3 to see the decision using synthetic, already extracted fields. The demo illustrates the review rule independently of Gemini and UiPath. It does not access Gmail or reproduce the original workflow.
 
+The demo checks three synthetic cases. A locked gate with a confirmed delivery produces `Log report`. The same issue with a missing outcome and a closed business with an unknown outcome each produce `Needs review`.
+
 ## Next test
 
-Process the same email twice and check whether its message ID prevents duplicate rows. Also test malformed JSON before using the workflow with live reports.
-
+Feed the workflow malformed JSON and check that it logs the affected message ID, avoids writing an incomplete row and continues with the next report.
