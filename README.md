@@ -4,6 +4,10 @@
 
 A locked gate explains why a driver stopped. It doesn’t tell a dispatcher whether the driver delivered the package. I built this workflow after encountering access problems on delivery routes.
 
+## [Watch the 35-second walkthrough on LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7541364942025801741/)
+
+This illustrated example compares two reports about a locked gate. One confirms a return. The other leaves the package outcome unclear and triggers a review.
+
 ## From email to review
 
 1. I start the UiPath workflow manually. It reads driver reports from Gmail.
