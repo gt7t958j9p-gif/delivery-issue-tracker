@@ -18,7 +18,7 @@ This illustrated example compares two reports about a locked gate. One confirms 
 
 The prompt treats the report as data and uses Unknown when the driver leaves out the outcome.
 
-![UiPath prompt separating the issue category from the reported package outcome](https://github.com/user-attachments/assets/b2e7d506-6d6d-41b2-b202-20279fc6054e)
+![UiPath prompt separating the issue category from the reported package outcome](delivery-issue-tracker-uipath-prompt.png)
 
 ## UiPath test results
 
